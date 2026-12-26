@@ -9,3 +9,25 @@
 - 26/12/2026 20:11 GMT, Catalyst 8000v : RESTCONF « 404 Not Found » (openresty).
 - 26/12/2026, même sandbox : port 830 injoignable (TcpTestSucceeded False).
   Niveau 3 réalisé en plan B. À retester.
+- 26/12/2026 au soir, Catalyst 8000v : toujours HTTP 404 pendant les tests de atlas.py.
+
+## Installation
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+
+## Configuration
+Copier .env.exemple en .env, puis remplir le code étudiant (E70),
+les adresses et les identifiants des sandboxes. Ne jamais publier .env.
+
+## Commandes
+python atlas.py -h           aide
+python atlas.py inventaire   inventaire du campus (inventaire.csv)
+python atlas.py sante        rapport de santé (rapport_sante.md)
+python atlas.py deployer     crée la Loopback et le tenant, puis vérifie
+python atlas.py etat         présence de la Loopback et du tenant
+python atlas.py nettoyer     supprime la Loopback et le tenant
+
+## Mode plan B
+PLAN_B=1 dans .env : aucune requête envoyée, les lectures viennent du
+dossier planb et les écritures sont simulées.
