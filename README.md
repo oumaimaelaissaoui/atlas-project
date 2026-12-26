@@ -11,6 +11,8 @@
   Niveau 3 réalisé en plan B. À retester.
 - 26/12/2026 au soir, Catalyst 8000v : toujours HTTP 404 pendant les tests de atlas.py.
 
+- 26/12/2026 22:59 GMT : sandboxdnac.cisco.com (sans le 2) répond 200.
+  Niveaux 0 à 2 retestés en réel.
 ## Installation
 python -m venv venv
 venv\Scripts\activate
