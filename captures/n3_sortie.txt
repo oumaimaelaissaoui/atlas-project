@@ -1,0 +1,4 @@
+Loopback170 : [plan B] PUT simulé, aucune requête envoyée
+Vérification : [plan B] simulation, le fichier enregistré correspond à l'exemple E07, pas à un routeur réel
+Attendu : Loopback170 10.100.70.1/255.255.255.255 « Projet Atlas - etudiant E70 »
+Loopback170 : [plan B] DELETE simulé, aucune requête envoyée
