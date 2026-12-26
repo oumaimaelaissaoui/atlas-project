@@ -47,3 +47,20 @@ Seuls le codage (JSON ou XML) et le protocole changent.
 
 4. On attend : interface Loopback170, la description du projet et
 ip address 10.100.70.1 255.255.255.255.
+## Niveau 4
+
+1. Le second deployer réussit (HTTP 200) sans doublon ni erreur :
+l'APIC compare le modèle avec l'existant. C'est l'idempotence : on
+peut relancer le script sans risque.
+
+2. L'EPG db fournit le contrat, l'EPG web le consomme. Un flux HTTP
+(TCP 80) de web vers db est bloqué, car le contrat n'autorise que
+TCP 5432 (PostgreSQL).
+
+3. Dans l'interface, chaque objet de l'arbre correspond à un objet
+de mon JSON (fvTenant, fvAp, fvAEPg...), avec la même hiérarchie
+et les mêmes noms.
+
+4. Ici, on décrit une intention (qui peut parler à qui) et l'APIC
+l'applique au réseau. Au niveau 3, on configurait un équipement
+précis, interface par interface.
