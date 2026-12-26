@@ -1,5 +1,31 @@
 # Réponses - étudiant E70
 
+## Niveau 0
+
+1. POST, car on envoie une authentification pour créer un jeton.
+GET sert à lire une ressource existante, sans rien créer.
+
+2. Dans l'en-tête X-Auth-Token. Quand il expire (environ 1 h), l'API
+répond 401 et il faut demander un nouveau jeton.
+
+3. Le campus compte 4 équipements (sw1 à sw4), aucun injoignable.
+
+4. Le code 401 : la requête n'est pas authentifiée, car le jeton
+est absent.
+
+5. 200 : succès. 201 : ressource créée. 204 : succès sans contenu.
+401 : non authentifié. 404 : ressource introuvable.
+
+6. La clé response. Trois champs : hostname, managementIpAddress,
+reachabilityStatus.
+
+Preuve d'une requête réussie
+- Méthode : POST
+- URL : https://sandboxdnac.cisco.com/dna/system/api/v1/auth/token
+- En-tête : Authorization: Basic (identifiant et mot de passe encodés)
+- Corps : aucun
+- Code : 200
+- Réponse : JSON avec la clé Token
 ## Niveau 1
 
 1. timeout limite le temps d'attente d'une réponse (15 s ici).
