@@ -33,3 +33,17 @@ valide (environ 1 h) et envoyer les 4 GET en parallèle.
 brutes. Catalyst Center centralise les données et fournit, par une
 API en JSON, des scores de santé et des incidents déjà classés
 par priorité.
+## Niveau 3 (plan B : réponses 1 et 4 théoriques, non observées)
+
+1. Le premier creer doit renvoyer 201 Created (ressource créée),
+le second 204 No Content (elle existe déjà et elle est remplacée).
+
+2. PUT crée ou remplace la ressource à l'URL donnée. PATCH modifie
+seulement les champs envoyés. POST crée un enfant sous la ressource
+parente et échoue s'il existe déjà.
+
+3. Oui, c'est le même modèle YANG (ietf-interfaces avec ietf-ip).
+Seuls le codage (JSON ou XML) et le protocole changent.
+
+4. On attend : interface Loopback170, la description du projet et
+ip address 10.100.70.1 255.255.255.255.
