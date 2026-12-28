@@ -36,6 +36,8 @@ def deployer():
     nombre = datacenter.verifier(session)
     if PLAN_B:
         print("Plan B : simulation, rien n'est vérifié sur un équipement réel")
+    elif routeur.PLAN_B and routeur_ok and nombre == 5:
+        print("Succès : 5 objets ACI relus (réel), Loopback conforme (plan B, simulée)")
     elif routeur_ok and nombre == 5:
         print("Conforme (Loopback et 5 objets ACI relus)")
     else:
@@ -44,21 +46,21 @@ def deployer():
 
 
 def presence_loopback():
-    if PLAN_B:
-        print(f"{routeur.nom_loopback()} : [plan B] état inconnu, routeur non interrogé")
-        return
     present = any(i["name"] == routeur.nom_loopback() for i in routeur.interfaces())
-    print(f"{routeur.nom_loopback()} : {'présente' if present else 'absente'}")
+    mention = " [plan B, simulation]" if routeur.PLAN_B else ""
+    print(f"{routeur.nom_loopback()} : {'présente' if present else 'absente'}{mention}")
+
 
 
 def etat():
     etape_routeur(presence_loopback)
-    if PLAN_B:
-        print(f"{datacenter.nom_tenant()} : [plan B] état inconnu, APIC non interrogé")
-        return
     session = datacenter.connexion()
     present = datacenter.nom_tenant() in datacenter.lister_tenants(session)
-    print(f"{datacenter.nom_tenant()} : {'présent' if present else 'absent'}")
+
+    mention = " [plan B, données enregistrées]" if PLAN_B else ""
+    print(f"{datacenter.nom_tenant()} : "
+          f"{'présent' if present else 'absent'}{mention}")
+
 
 
 def nettoyer():

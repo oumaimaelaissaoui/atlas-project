@@ -33,11 +33,11 @@
         "ietf-ip:ipv6": {}
       },
       {
-        "name": "Loopback107",
-        "description": "Projet Atlas - etudiant E07",
+        "name": "Loopback170",
+        "description": "Projet Atlas - etudiant E70",
         "type": "iana-if-type:softwareLoopback",
         "enabled": true,
-        "ietf-ip:ipv4": {"address": [{"ip": "10.100.7.1", "netmask": "255.255.255.255"}]},
+        "ietf-ip:ipv4": {"address": [{"ip": "10.100.70.1", "netmask": "255.255.255.255"}]},
         "ietf-ip:ipv6": {}
       }
     ]

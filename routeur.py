@@ -91,18 +91,29 @@ def creer():
     print(f"{nom_loopback()} : {etat} (HTTP {r.status_code})")
 
 
+
 def verifier():
     attendu = f"{adresse_loopback()}/{MASQUE}"
-    if PLAN_B:
-        print("Vérification : [plan B] simulation, le fichier enregistré "
-              "correspond à l'exemple E07, pas à un routeur réel")
-        print(f"Attendu : {nom_loopback()} {attendu} « {description()} »")
-        return
+
     for i in interfaces():
-        if i["name"] == nom_loopback() and adresse(i) == attendu:
-            print(f"Vérification : {i['name']} {attendu} « {i.get('description', '')} »")
+        if (
+            i["name"] == nom_loopback()
+            and adresse(i) == attendu
+            and i.get("description", "") == description()
+        ):
+            print(
+                f"Vérification : {i['name']} {attendu} "
+                f"« {i.get('description', '')} »"
+            )
+            if PLAN_B:
+                print("[plan B] Vérification effectuée sur les données enregistrées.")
             return
-    raise SystemExit(f"Vérification échouée : {nom_loopback()} absente ou mauvaise adresse")
+
+    raise SystemExit(
+        f"Vérification échouée : {nom_loopback()} absente "
+        "ou données incorrectes"
+    )
+
 
 
 def netconf():

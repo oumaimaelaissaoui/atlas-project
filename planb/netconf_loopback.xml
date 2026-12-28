@@ -3,13 +3,13 @@
   <data>
     <interfaces xmlns="urn:ietf:params:xml:ns:yang:ietf-interfaces">
       <interface>
-        <name>Loopback107</name>
-        <description>Projet Atlas - etudiant E07</description>
+        <name>Loopback170</name>
+        <description>Projet Atlas - etudiant E70</description>
         <type xmlns:ianaift="urn:ietf:params:xml:ns:yang:iana-if-type">ianaift:softwareLoopback</type>
         <enabled>true</enabled>
         <ipv4 xmlns="urn:ietf:params:xml:ns:yang:ietf-ip">
           <address>
-            <ip>10.100.7.1</ip>
+            <ip>10.100.70.1</ip>
             <netmask>255.255.255.255</netmask>
           </address>
         </ipv4>

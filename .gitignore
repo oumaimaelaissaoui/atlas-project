@@ -3,3 +3,5 @@ __pycache__/
 *.csv
 rapport_sante.md
 venv/
+
+etat_planb.json

@@ -95,7 +95,7 @@ def deployer(s):
 def verifier(s):
     """Relit le tenant et affiche chaque objet. Renvoie le nombre d'objets."""
     if PLAN_B:
-        print("[plan B] contenu enregistré (exemple E07) :")
+        print("[plan B] contenu enregistré pour l'étudiant", ETUDIANT, ":")
     objets = lire(s, f"/api/mo/uni/tn-{nom_tenant()}.json?query-target=subtree"
                      "&target-subtree-class=fvCtx,fvBD,fvAEPg,vzBrCP",
                   "aci_tenant_contenu.json")
