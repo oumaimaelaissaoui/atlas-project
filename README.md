@@ -16,21 +16,25 @@
 - 28/12/2026, Catalyst 8000v (nouvelle réservation) : RESTCONF toujours
   « 404 Not Found » (openresty), port 830 injoignable. Plan B conservé.
 ## Installation
+```
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
+```
 
 ## Configuration
 Copier .env.exemple en .env, puis remplir le code étudiant (E70),
 les adresses et les identifiants des sandboxes. Ne jamais publier .env.
 
 ## Commandes
+```
 python atlas.py -h           aide
 python atlas.py inventaire   inventaire du campus (inventaire.csv)
 python atlas.py sante        rapport de santé (rapport_sante.md)
 python atlas.py deployer     crée la Loopback et le tenant, puis vérifie
 python atlas.py etat         présence de la Loopback et du tenant
 python atlas.py nettoyer     supprime la Loopback et le tenant
+```
 
 ## Mode plan B
 PLAN_B=1 dans .env : aucune requête envoyée, les lectures viennent du
